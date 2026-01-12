@@ -1,0 +1,285 @@
+/* ================= GOOGLE FONTS ================= */
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;1,6..96,400&family=Inter:wght@300;400;500;600&display=swap');
+
+/* ================= ROOT ================= */
+:root {
+  --gold: #c5a059;
+  --bg-black: #0a0a0a;
+  --text-dim: rgba(255, 255, 255, 0.55);
+
+  --ease-premium: cubic-bezier(0.7, 0, 0.2, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ================= BODY ================= */
+body {
+  background-color: var(--bg-black);
+  color: white;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden; /* allow vertical scroll */
+}
+
+/* ================= CONTAINER ================= */
+.premium-container {
+  width: 100%;
+  min-height: 100vh; /* 🔥 allows stacking with other sliders */
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: var(--bg-black);
+}
+
+/* ================= NAV ================= */
+.premium-nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 36px 56px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  z-index: 100;
+  font-size: 0.7rem;
+  letter-spacing: 4px;
+  font-weight: 600;
+}
+
+.brand span {
+  color: var(--gold);
+  margin-left: 4px;
+}
+
+.menu-btn {
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.3s ease, color 0.3s ease;
+}
+
+.menu-btn:hover {
+  opacity: 1;
+  color: var(--gold);
+}
+
+/* ================= BACKGROUND TITLE ================= */
+.parallax-bg-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+.reveal-text {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 18vw;
+  font-weight: 700;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+
+  color: rgba(255, 255, 255, 0.025);
+  animation: textEntrance 1.4s var(--ease-premium);
+}
+
+@keyframes textEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(80px) scale(1.05);
+    filter: blur(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+/* ================= VISUAL STAGE ================= */
+.visual-stage {
+  width: 46vw;
+  height: 64vh;
+  position: relative;
+  z-index: 10;
+}
+
+/* ================= IMAGE SHUTTER ================= */
+.image-mask {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+
+  background-color: #111;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.75s var(--ease-premium);
+}
+
+.image-mask.animating {
+  clip-path: inset(0 100% 0 0);
+}
+
+.premium-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+
+  transform: scale(1.08);
+  transition: transform 2.2s ease-out;
+}
+
+.image-mask:not(.animating) .premium-img {
+  transform: scale(1);
+}
+
+/* ================= INFO BLOCK ================= */
+.info-block {
+  position: absolute;
+  bottom: 8%;
+  left: 8%;
+  z-index: 20;
+}
+
+.top-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  font-family: monospace;
+  color: var(--gold);
+  font-size: 0.75rem;
+  margin-bottom: 12px;
+}
+
+.line {
+  width: 48px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.slide-title {
+  font-family: 'Bodoni Moda', serif;
+  font-size: clamp(2.8rem, 6.5vw, 5.8rem);
+  line-height: 0.95;
+
+  text-transform: uppercase;
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* ================= CTA ================= */
+.cta-btn {
+  margin-top: 28px;
+  padding: 15px 30px;
+
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: white;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+
+  font-size: 0.65rem;
+  letter-spacing: 4px;
+  cursor: pointer;
+
+  transition: all 0.35s var(--ease-soft);
+}
+
+.cta-btn:hover {
+  background: white;
+  color: black;
+  border-color: white;
+  padding-left: 42px;
+}
+
+/* ================= PAGINATION ================= */
+.pagination-bar {
+  position: absolute;
+  right: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  z-index: 100;
+}
+
+.p-dot {
+  width: 6px;
+  height: 6px;
+  background: rgba(255,255,255,0.25);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.p-dot:hover {
+  background: rgba(255,255,255,0.6);
+}
+
+.p-dot.active {
+  background: var(--gold);
+  transform: scale(1.8);
+  box-shadow: 0 0 10px rgba(197,160,89,0.6);
+}
+
+/* ================= GRAIN (ULTRA SUBTLE) ================= */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  background: url('https://grainy-gradients.vercel.app/noise.svg');
+  opacity: 0.025; /* 🔥 softer */
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1024px) {
+  .visual-stage { width: 60vw; }
+  .premium-nav { padding: 28px 36px; }
+}
+
+@media (max-width: 768px) {
+  .visual-stage {
+    width: 85vw;
+    height: 50vh;
+  }
+
+  .slide-title {
+    font-size: 3.2rem;
+  }
+
+  .pagination-bar {
+    right: 20px;
+  }
+
+  .info-block {
+    bottom: 5%;
+    left: 5%;
+  }
+
+  .reveal-text {
+    font-size: 32vw;
+  }
+}
+
+@media (max-height: 520px) {
+  .visual-stage { height: 75vh; }
+  .slide-title { font-size: 2.4rem; }
+}

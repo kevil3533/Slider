@@ -1,0 +1,274 @@
+/* ================= GOOGLE FONT ================= */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap");
+
+/* ================= ROOT VARIABLES ================= */
+:root {
+  --card-width: 380px;
+  --card-height: 560px;
+
+  --ease-elastic: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --glass-bg: rgba(18, 18, 18, 0.75);
+  --glass-border: rgba(255, 255, 255, 0.12);
+
+  --accent: #ff3d6e;
+  --text-soft: rgba(255, 255, 255, 0.75);
+}
+
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ================= CONTAINER ================= */
+.slider-container {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  font-family: "Inter", sans-serif;
+  color: white;
+
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* ================= BACKGROUND LAYER ================= */
+.bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.bg-image {
+  position: absolute;
+  inset: 0;
+
+  background-size: cover;
+  background-position: center;
+
+filter: none;          /* ❌ no blur shadow */
+  transform: none;
+  opacity: 0;
+  transition: opacity 1.2s var(--ease-smooth);
+}
+
+.bg-image.active {
+  opacity: 1;
+}
+
+.bg-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at center, rgba(0,0,0,0.25), rgba(0,0,0,0.85)),
+    linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.9));
+  z-index: 2;
+}
+
+/* ================= STACK WRAPPER ================= */
+.stack-wrapper {
+  position: relative;
+  width: var(--card-width);
+  height: var(--card-height);
+
+  /* 🔥 SPACE BETWEEN SLIDER AND ARROWS */
+  margin-top: 200px;
+  margin-bottom: 30px;
+
+  perspective: 1200px;
+  z-index: 10;
+}
+
+/* ================= CARD ================= */
+.card {
+  position: absolute;
+  inset: 0;
+
+  border-radius: 22px;
+  overflow: hidden;
+
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.05),
+    rgba(0,0,0,0.35)
+  );
+
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(22px);
+
+  box-shadow:
+    0 30px 80px rgba(0,0,0,0.55),
+    inset 0 1px 0 rgba(255,255,255,0.08);
+
+  transform-origin: center bottom;
+
+  transition:
+    transform 0.9s var(--ease-elastic),
+    opacity 0.6s ease,
+    filter 0.6s ease;
+}
+
+/* ================= IMAGE ================= */
+.card-image-wrapper {
+  width: 100%;
+  height: 60%;
+  overflow: hidden;
+}
+
+.card-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  transform: scale(1);
+  transition: transform 1.6s ease;
+}
+
+.card.active img {
+  transform: scale(1.08);
+}
+
+/* ================= CONTENT ================= */
+.card-content {
+  height: 40%;
+  padding: 34px 32px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  background: var(--glass-bg);
+  backdrop-filter: blur(26px);
+
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.card-subtitle {
+  color: var(--accent);
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.card h2 {
+  font-size: 2.1rem;
+  font-weight: 500;
+  margin-bottom: 14px;
+  line-height: 1.05;
+}
+
+.card p {
+  font-size: 0.9rem;
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+/* ================= SLIDE STATES ================= */
+.card.active {
+  z-index: 10;
+  transform: translateX(0) scale(1);
+  opacity: 1;
+}
+
+.card.next {
+  z-index: 5;
+  transform: translateX(70px) scale(0.88);
+  opacity: 0.45;
+  filter: brightness(0.7) blur(1px);
+  pointer-events: none;
+}
+
+.card.prev {
+  z-index: 8;
+  transform: translateX(-130%) rotate(-12deg) translateY(60px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.card.stacked,
+.card.hidden {
+  z-index: 1;
+  transform: translateX(120px) scale(0.78);
+  opacity: 0;
+}
+
+/* ================= CONTROLS ================= */
+.controls-bar {
+  width: var(--card-width);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  z-index: 20;
+}
+
+.control-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(255,255,255,0.18);
+  color: white;
+
+  cursor: pointer;
+  transition: all 0.35s ease;
+}
+
+.control-btn:hover {
+  background: white;
+  color: black;
+  transform: scale(1.08);
+}
+
+/* ================= PROGRESS ================= */
+.progress-track {
+  flex: 1;
+  height: 2px;
+  background: rgba(255,255,255,0.2);
+  margin: 0 20px;
+  border-radius: 2px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: white;
+  transition: width 0.5s ease;
+}
+
+.index-indicator {
+  font-family: monospace;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.65);
+  margin-right: 16px;
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+  :root {
+    --card-width: 85vw;
+    --card-height: 65vh;
+  }
+
+  .controls-bar {
+    width: 85vw;
+  }
+
+  .stack-wrapper {
+    margin-bottom: 70px;
+  }
+}
